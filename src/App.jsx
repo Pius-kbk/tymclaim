@@ -484,7 +484,7 @@ if (lines.length < 2) return;
 const headers = lines[0].split(',').map((h) => h.trim().replace(/^"|"$/g, ''));
 const parsed = lines.slice(1).map((line, idx) => {
 const cols = line.split(',').map((c) => c.trim().replace(/^"|"$/g, ''));
-const row = { id: csv-${Date.now()}-${idx} };
+const row = { id: `csv-${Date.now()}-${idx}` };
 headers.forEach((h, i) => {
 row[h] = cols[i] ?? '';
 });
