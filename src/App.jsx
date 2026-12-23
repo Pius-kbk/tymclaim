@@ -85,7 +85,7 @@ const INITIAL_DEMO_CLAIMS = [
 ];
 
 async function supabaseFetch(url, key, path, options = {}, accessToken = '') {
-const res = await fetch(${url.replace(/\/$/, '')}${path}, {
+const res = await fetch(`${url.replace(/\/$/, '')}${path}`, {
 ...options,
 headers: {
 apikey: key,
