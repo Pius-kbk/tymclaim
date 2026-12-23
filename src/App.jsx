@@ -200,9 +200,9 @@ offset += pageSize;
 }
 setClaims(allRows);
 setDemoMode(false);
-showToast(Supabase에서 ${allRows.length.toLocaleString('ko-KR')}건을 불러왔습니다.);
+showToast(`Supabase에서 ${allRows.length.toLocaleString('ko-KR')}건을 불러왔습니다.`);
 } catch (err) {
-showToast(데이터 조회 실패: ${err.message}, 'error');
+showToast(`데이터 조회 실패: ${err.message}`, 'error');
 } finally {
 setLoading(false);
 }
