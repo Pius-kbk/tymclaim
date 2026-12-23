@@ -698,7 +698,7 @@ return (
           {toast.message}
         </div>
       )}
-
+  
   {/* 모바일 사이드바 오버레이 */}
   {mobileMenuOpen && (
     <div className="fixed inset-0 z-40 lg:hidden flex">
