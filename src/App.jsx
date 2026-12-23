@@ -366,7 +366,7 @@ const handleRejectSignup = (reqItem) => {
 setPendingSignups((prev) =>
 prev.map((item) => (item.id === reqItem.id ? { ...item, status: 'rejected' } : item))
 );
-showToast(${reqItem.email} 가입 요청이 반려되었습니다., 'error');
+showToast(`${reqItem.email} 가입 요청이 반려되었습니다.`, 'error');
 };
 
 // 모달 열기/저장/삭제
