@@ -296,7 +296,7 @@ showToast('이름과 이메일을 입력해 주세요.', 'error');
 return;
 }
 const newReq = {
-id: req-${Date.now()},
+id: `req-${Date.now()}`,
 email: signupForm.email.trim(),
 name: signupForm.name.trim(),
 dept: signupForm.dept.trim() || '현업부서',
