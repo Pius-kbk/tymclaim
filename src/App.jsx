@@ -340,7 +340,7 @@ prev.map((item) =>
 item.id === reqItem.id ? { ...item, status: 'approved', approvedRole } : item
 )
 );
-showToast(${reqItem.email} 계정이 ${approvedRole.toUpperCase()} 권한으로 승인되었습니다.);
+showToast(`${reqItem.email} 계정이 ${approvedRole.toUpperCase()} 권한으로 승인되었습니다.`);
 
 if (!demoMode && sbUrl && sbKey) {
   try {
