@@ -498,7 +498,7 @@ status: ['NO', 'BS', 'OK'].includes(String(row.status).toUpperCase())
 };
 });
 setClaims((prev) => [...parsed, ...prev]);
-showToast(CSV에서 ${parsed.length}건을 불러왔습니다.);
+showToast(`CSV에서 ${parsed.length}건을 불러왔습니다.`);
 } catch {
 showToast('CSV 파싱에 실패했습니다.', 'error');
 }
