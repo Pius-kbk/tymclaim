@@ -667,23 +667,23 @@ onChange: setAdminView,
 const renderStatusBadge = (status) => {
 if (status === 'OK') {
 return (
-
- 조치 완료
-
-);
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <CheckCircle2 className="w-3 h-3" /> 조치 완료
+        </span>
+      );
 }
 if (status === 'BS') {
 return (
-
- B/S
-
-);
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <CheckCircle2 className="w-3 h-3" /> BS
+        </span>
+      );
 }
 return (
-
- 미조치
-
-);
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <CheckCircle2 className="w-3 h-3" /> 미조치
+        </span>
+      );
 };
 
 return (
