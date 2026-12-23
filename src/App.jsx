@@ -97,7 +97,7 @@ Prefer: 'return=representation',
 });
 if (!res.ok) {
 const errText = await res.text();
-throw new Error(errText || HTTP ${res.status});
+throw new Error(errText || `HTTP ${res.status}`);
 }
 if (res.status === 204) return null;
 return res.json();
