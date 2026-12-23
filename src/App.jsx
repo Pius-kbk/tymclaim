@@ -215,7 +215,7 @@ if (!sbUrl || !sbKey) {
 const emailLower = loginEmail.toLowerCase();
 const role = emailLower.includes('admin') ? 'admin' : 'editor';
 setUser({ id: 'demo-user', email: loginEmail, role, status: 'approved', accessToken: '' });
-showToast(데모 로그인 완료 (${role.toUpperCase()} 권한));
+showToast(`데모 로그인 완료 (${role.toUpperCase()} 권한)`);
 return;
 }
 
