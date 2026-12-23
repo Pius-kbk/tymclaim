@@ -691,7 +691,7 @@ return (
 {/* 토스트 알림 */}
 {toast && (
 <div
-className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-xs font-bold text-white transition-all ${ toast.type === 'error' ? 'bg-rose-600' : 'bg-slate-900' }`}
+className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-xs font-bold text-white transition-all ${toast.type === 'error' ? 'bg-rose-600' : 'bg-slate-900'}`}
 >
 {toast.message}
 
