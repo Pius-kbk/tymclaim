@@ -89,7 +89,7 @@ const res = await fetch(`${url.replace(/\/$/, '')}${path}`, {
 ...options,
 headers: {
 apikey: key,
-Authorization: Bearer ${accessToken || key},
+Authorization: `Bearer ${accessToken || key}`,
 'Content-Type': 'application/json',
 Prefer: 'return=representation',
 ...(options.headers || {}),
