@@ -460,7 +460,7 @@ try {
 await supabaseFetch(
 sbUrl,
 sbKey,
-/rest/v1/claims?id=eq.${claim.id},
+`/rest/v1/claims?id=eq.${claim.id}`,
 { method: 'DELETE' },
 user?.accessToken
 );
@@ -540,7 +540,7 @@ const okRate = totalCount > 0 ? ((okCount / totalCount) * 100).toFixed(1) : '0.0
 const monthlyData = useMemo(() => {
 const map = {};
 dashboardClaims.forEach((c) => {
-const m = ${String(c.month).padStart(2, '0')}월;
+`const m = ${String(c.month).padStart(2, '0')}월;`
 if (!map[m]) map[m] = { month: m, 건수: 0, 금액백만원: 0 };
 map[m].건수 += 1;
 map[m].금액백만원 += (Number(c.amount) || 0) / 1000000;
