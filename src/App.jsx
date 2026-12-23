@@ -189,7 +189,7 @@ while (true) {
 const rows = await supabaseFetch(
 url,
 key,
-/rest/v1/claims?select=*&limit=${pageSize}&offset=${offset},
+`/rest/v1/claims?select=*&limit=${pageSize}&offset=${offset}`,
 { method: 'GET' },
 token
 );
