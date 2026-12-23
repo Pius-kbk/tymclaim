@@ -467,7 +467,7 @@ user?.accessToken
 setClaims((prev) => prev.filter((c) => c.id !== claim.id));
 showToast('Supabase에서 삭제되었습니다.');
 } catch (err) {
-showToast(삭제 실패: ${err.message}, 'error');
+showToast(`삭제 실패: ${err.message}`, 'error');
 }
 };
 
