@@ -573,19 +573,35 @@ return SITE_ORDER.map((name) => ({ name, value: map[name] }));
 }, [dashboardClaims]);
 
 // 진행상황 필터 데이터
-const filteredProgressClaims = useMemo(() => {
-return claims.filter((c) => {
-if (progressStatusFilter !== 'ALL' && c.status !== progressStatusFilter) return false;
-if (progressModelFilter !== '전체' && c.model !== progressModelFilter) return false;
-if (progressYearFilter !== '전체' && String(c.year) !== progressYearFilter) return false;
-if (progressMonthFilter !== '전체' && String(c.month).padStart(2, '0') !== progressMonthFilter) return false;
-if (searchQuery.trim()) {
-const q = searchQuery.toLowerCase();
-return (
-String(c.model).toLowerCase().includes(q) ||
-String(c.site).toLowerCase().includes(q) ||
-String(c.symptom).toLowerCase().includes(q) ||
-String(c.assignee).toLowerCase().includes(q)
+// 진행상황 필터 데이터
+  const filteredProgressClaims = useMemo(() => {
+    return claims.filter((c) => {
+      // 실제 DB 컬럼과 Demo 컬럼 모두 호환되도록 정규화
+      const statusVal = String(c.status ?? c.claim_status ?? '').trim();
+      const modelVal = String(c.model ?? c.rep_model ?? '').trim();
+      const yearRaw = String(c.year ?? c.claim_year ?? '');
+      const yearVal = yearRaw.replace(/[^0-9]/g, ''); // '2026년' -> '2026'
+      const monthRaw = String(c.month ?? c.claim_month ?? '');
+      const monthMatch = monthRaw.match(/(\d{1,2})\s*월?$/) || monthRaw.match(/(\d{1,2})/);
+      const monthVal = monthMatch ? monthMatch[1].padStart(2, '0') : ''; // '26년 01월' -> '01'
+
+      if (progressStatusFilter !== 'ALL' && statusVal !== progressStatusFilter) return false;
+      if (progressModelFilter !== '전체' && modelVal !== progressModelFilter) return false;
+      if (progressYearFilter !== '전체' && yearVal !== String(progressYearFilter).replace(/[^0-9]/g, '')) return false;
+      if (progressMonthFilter !== '전체' && monthVal !== String(progressMonthFilter).padStart(2, '0')) return false;
+
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        return (
+          modelVal.toLowerCase().includes(q) ||
+          String(c.site ?? c.buyer ?? '').toLowerCase().includes(q) ||
+          String(c.symptom ?? c.part_number ?? '').toLowerCase().includes(q) ||
+          String(c.assignee ?? c.claim_number ?? '').toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [claims, progressStatusFilter, progressModelFilter, progressYearFilter, progressMonthFilter, searchQuery]);
 );
 }
 return true;
