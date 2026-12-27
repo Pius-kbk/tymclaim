@@ -687,7 +687,7 @@ return (
 };
 
 return (
-  <>
+  <div className="min-h-screen bg-slate-50 text-slate-900 flex">
     {/* 토스트 알림 */}
     {toast && (
       <div
