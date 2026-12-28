@@ -198,6 +198,28 @@ allRows = allRows.concat(rows);
 if (rows.length < pageSize) break;
 offset += pageSize;
 }
+  // Supabase 실제 컬럼명을 대시보드/차트/드롭다운 공통 필드로 정규화
+const normalizeClaim = (c) => {
+  const yearRaw = String(c.year ?? c.claim_year ?? '');
+  const year = yearRaw.replace(/[^0-9]/g, ''); // '2026년' -> '2026'
+  const monthRaw = String(c.month ?? c.claim_month ?? '');
+  const monthMatch = monthRaw.match(/(\d{1,2})\s*월?$/) || monthRaw.match(/(\d{1,2})/);
+  const month = monthMatch ? monthMatch[1].padStart(2, '0') : '01'; // '26년 01월' -> '01'
+  const model = String(c.model ?? c.rep_model ?? c.platform ?? '미지정').trim() || '미지정';
+  const site = String(c.site ?? c.buyer ?? '기타').trim() || '기타';
+  const status = String(c.status ?? c.claim_status ?? 'NO').trim() || 'NO';
+
+  return {
+    ...c,
+    year,
+    month,
+    model,
+    site,
+    status,
+    symptom: c.symptom ?? c.issue_content ?? '',
+    assignee: c.assignee ?? c.claim_number ?? '',
+  };
+};
 setClaims(allRows.map(normalizeClaim));
 setDemoMode(false);
 showToast(`Supabase에서 ${allRows.length.toLocaleString('ko-KR')}건을 불러왔습니다.`);
