@@ -198,7 +198,7 @@ allRows = allRows.concat(rows);
 if (rows.length < pageSize) break;
 offset += pageSize;
 }
-setClaims(allRows);
+setClaims(allRows.map(normalizeClaim));
 setDemoMode(false);
 showToast(`Supabase에서 ${allRows.length.toLocaleString('ko-KR')}건을 불러왔습니다.`);
 } catch (err) {
