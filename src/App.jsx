@@ -573,17 +573,15 @@ return SITE_ORDER.map((name) => ({ name, value: map[name] }));
 }, [dashboardClaims]);
 
 // 진행상황 필터 데이터
-// 진행상황 필터 데이터
   const filteredProgressClaims = useMemo(() => {
     return claims.filter((c) => {
-      // 실제 DB 컬럼과 Demo 컬럼 모두 호환되도록 정규화
-      const statusVal = String(c.status ?? c.claim_status ?? '').trim();
-      const modelVal = String(c.model ?? c.rep_model ?? '').trim();
+      const statusVal = String(c.status ?? c.claim_status ?? 'NO').trim();
+      const modelVal = String(c.model ?? c.rep_model ?? c.platform ?? '').trim();
       const yearRaw = String(c.year ?? c.claim_year ?? '');
-      const yearVal = yearRaw.replace(/[^0-9]/g, ''); // '2026년' -> '2026'
+      const yearVal = yearRaw.replace(/[^0-9]/g, '');
       const monthRaw = String(c.month ?? c.claim_month ?? '');
       const monthMatch = monthRaw.match(/(\d{1,2})\s*월?$/) || monthRaw.match(/(\d{1,2})/);
-      const monthVal = monthMatch ? monthMatch[1].padStart(2, '0') : ''; // '26년 01월' -> '01'
+      const monthVal = monthMatch ? monthMatch[1].padStart(2, '0') : '';
 
       if (progressStatusFilter !== 'ALL' && statusVal !== progressStatusFilter) return false;
       if (progressModelFilter !== '전체' && modelVal !== progressModelFilter) return false;
@@ -595,19 +593,15 @@ return SITE_ORDER.map((name) => ({ name, value: map[name] }));
         return (
           modelVal.toLowerCase().includes(q) ||
           String(c.site ?? c.buyer ?? '').toLowerCase().includes(q) ||
-          String(c.symptom ?? c.part_number ?? '').toLowerCase().includes(q) ||
+          String(c.symptom ?? c.issue_content ?? '').toLowerCase().includes(q) ||
+          String(c.judgment_content ?? '').toLowerCase().includes(q) ||
           String(c.assignee ?? c.claim_number ?? '').toLowerCase().includes(q)
         );
       }
       return true;
     });
   }, [claims, progressStatusFilter, progressModelFilter, progressYearFilter, progressMonthFilter, searchQuery]);
-);
-}
-return true;
-});
-}, [claims, progressStatusFilter, progressModelFilter, progressYearFilter, progressMonthFilter, searchQuery]);
-
+  
 // 기종 간 비교 데이터
 const compareChartData = useMemo(() => {
 const getStats = (model) => {
