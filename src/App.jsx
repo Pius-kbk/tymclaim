@@ -207,7 +207,18 @@ const normalizeClaim = (c) => {
   const month = monthMatch ? monthMatch[1].padStart(2, '0') : '01'; // '26년 01월' -> '01'
   const model = String(c.model ?? c.rep_model ?? c.platform ?? '미지정').trim() || '미지정';
   const site = String(c.site ?? c.buyer ?? '기타').trim() || '기타';
-  const status = String(c.status ?? c.claim_status ?? 'NO').trim() || 'NO';
+  // improvement_status 기준 상태 분류: 미조치(NO), B/S(별도), 조치 완료(OK)
+const rawStatus = String(c.improvement_status ?? c.status ?? c.claim_status ?? '')
+  .trim()
+  .toUpperCase();
+let status = 'NO';
+if (rawStatus === 'OK' || rawStatus.includes('완료')) {
+  status = 'OK';
+} else if (rawStatus === 'B/S' || rawStatus === 'BS' || rawStatus.includes('별도')) {
+  status = 'B/S';
+} else {
+  status = 'NO';
+}
 
   return {
     ...c,
